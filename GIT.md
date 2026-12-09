@@ -33,6 +33,13 @@
 >|`--mixed (default)`|`git reset HEAD~1`|Moves back|**Reset** (**Unstaged**)|**Kept**|Unstaging files or editing code before recommitting.|
 >|`--hard`|`git reset --hard HEAD~1`|Moves back|**Reset** (**Deleted**)|**Reset** (**Deleted**)|Completely wiping out local commits and uncommitted edits.|
 >
+>
+> **Common Everyday Commands**
+>
+> - **Unstage a single file** -  Run `git reset <file>` to remove a file from the staging area while keeping your code edits intact.
+> - **Unstage everything**    -  Run `git reset` without arguments to unstage all files added via git add
+> - **Undo the last commit (keep changes)** - Run `git reset HEAD~1` to undo your last commit and place the modified files back into your working directory
+> - **Wipe all local changes** - Run `git reset --hard HEAD` to discard all uncommitted changes and match the last commit cleanly
 > 
 >
 > `2. git reset `
