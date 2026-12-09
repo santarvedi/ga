@@ -125,7 +125,26 @@
 >
 >
 >```
-
+> ---
+>
+>
+> `git reset --hard` vs `git clean -fdx`
+>
+> Running `git reset --hard` and `git clean -fdx` **together completely wipes all uncommitted work, untracked files, and ignored files**, returning your repository to the exact state of the last commit (a fresh clone state).
+>
+>
+> #### What each command does ####
+>
+> - `git reset --hard`. Reverts all tracked files (files Git already knows about) in your working directory and staging area back to the most recent commit (HEAD), permanently discarding any uncommitted modifications.
+> - `git clean -fdx`. Deletes all untracked files and directories that `git reset --hard` ignores.
+>     - `-f` **(force)**. Required by Git to actually delete files.
+>     - `-d` **(directories)**. Deletes untracked folders in addition to standalone files.
+>     - `-x` **(ignored files)**. Deletes files listed in `.gitignore` as well—such as `.env` files, build outputs (`dist/`, `build/`), and dependency folders (`node_modules/`).
+> 
+>
+>
+> 
+> ---
 >Git Config
 - git config list --local
 ```
