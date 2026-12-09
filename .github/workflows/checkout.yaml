@@ -1,0 +1,13 @@
+name: actions-checkout
+on:
+  push:
+    branches:
+    - 'main'
+jobs:
+  check-branch:
+    runs-on: ['self-hosted']
+    steps:
+      - name: print default branch
+        run: |
+          echo "Default branch: ${{ github.event.repository.default_branch }}"
+          echo "Current branch: ${{ github.ref_name }}" 
