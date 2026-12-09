@@ -35,36 +35,40 @@
 >
 > `git reset `
 >
->```bash
->PS C:\santarvedi\ga> git status
->On branch main
->Your branch is up to date with 'origin/main'.
 >
->Untracked files:
+> ```bash
+> PS C:\santarvedi\ga> git status
+> On branch main
+> Your branch is up to date with 'origin/main'.
+>
+> Untracked files:
 >  (use "git add <file>..." to include in what will be committed)
 >        .github/workflows/checkout.yaml              **UN-TRACKED**
 >
->nothing added to commit but untracked files present (use "git add" to track)
+> nothing added to commit but untracked files present (use "git add" to track)
+> 
 > PS C:\santarvedi\ga> git add .                       **ADD**
-> warning: in the working copy of '.github/workflows/checkout.yaml', LF will be replaced by CRLF the >next time Git touches it
->PS C:\santarvedi\ga> git status
->On branch main
->Your branch is up to date with 'origin/main'.
+> warning: in the working copy of '.github/workflows/checkout.yaml', LF will be replaced by CRLF the next time Git touches it
+> PS C:\santarvedi\ga> git status
+> On branch main
+> Your branch is up to date with 'origin/main'.
 >
->Changes to be committed:
+> Changes to be committed:
 >  (use "git restore --staged <file>..." to unstage)
 >        new file:   .github/workflows/checkout.yaml    **STAGED**
 >
->PS C:\santarvedi\ga> git reset                         **RESET**
->PS C:\santarvedi\ga> git status
->On branch main
->Your branch is up to date with 'origin/main'.
 >
->Untracked files:
+> PS C:\santarvedi\ga> git reset                         **RESET**
+> PS C:\santarvedi\ga> git status
+> On branch main
+> Your branch is up to date with 'origin/main'.
+>
+> Untracked files:
 >  (use "git add <file>..." to include in what will be committed)
 >        .github/workflows/checkout.yaml                **UN-STAGED**
 >
->nothing added to commit but untracked files present (use "git add" to track)
+> nothing added to commit but untracked files present (use "git add" to track)
+> 
 >```
 
 
