@@ -32,7 +32,40 @@
 >|`--soft`|`git reset --soft HEAD~1`|Moves back|Kept (Staged)|Kept|Redoing or combining recent commit messages.|
 >|`--mixed (default)`|`git reset HEAD~1`|Moves back|**Reset** (Unstaged)|**Kept**|Unstaging files or editing code before recommitting.|
 >|`--hard`|`git reset --hard HEAD~1`|Moves back|**Reset** (Deleted)|**Reset** (Deleted)|Completely wiping out local commits and uncommitted edits.|
-
+>
+> `git reset `
+>
+>```bash
+>PS C:\santarvedi\ga> git status
+>On branch main
+>Your branch is up to date with 'origin/main'.
+>
+>Untracked files:
+>  (use "git add <file>..." to include in what will be committed)
+>        .github/workflows/checkout.yaml
+>
+>nothing added to commit but untracked files present (use "git add" to track)
+>PS C:\santarvedi\ga> git add .
+>warning: in the working copy of '.github/workflows/checkout.yaml', LF will be replaced by CRLF the >next time Git touches it
+>PS C:\santarvedi\ga> git status
+>On branch main
+>Your branch is up to date with 'origin/main'.
+>
+>Changes to be committed:
+>  (use "git restore --staged <file>..." to unstage)
+>        new file:   .github/workflows/checkout.yaml
+>
+>PS C:\santarvedi\ga> git reset
+>PS C:\santarvedi\ga> git status
+>On branch main
+>Your branch is up to date with 'origin/main'.
+>
+>Untracked files:
+>  (use "git add <file>..." to include in what will be committed)
+>        .github/workflows/checkout.yaml
+>
+>nothing added to commit but untracked files present (use "git add" to track)
+>```
 
 
 >Git Config
