@@ -31,7 +31,7 @@
 >| :--- | :--- | :--- |:--- |:--- |:--- |
 >|`--soft`|`git reset --soft HEAD~1`|Moves back|**Kept** (**Staged**)|**Kept**|Redoing or combining recent commit messages.|
 >|`--mixed (default)`|`git reset HEAD~1`|Moves back|**Reset** (**Unstaged**)|**Kept**|Unstaging files or editing code before recommitting.|
->|`--hard`|`git reset --hard HEAD~1`|Moves back|**Reset** (**Deleted**)|**Reset** (Deleted)|Completely wiping out local commits and uncommitted edits.|
+>|`--hard`|`git reset --hard HEAD~1`|Moves back|**Reset** (**Deleted**)|**Reset** (**Deleted**)|Completely wiping out local commits and uncommitted edits.|
 >
 > 
 >
