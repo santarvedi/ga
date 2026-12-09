@@ -20,8 +20,18 @@
 > - `git clean -ffdx` - If you have untracked folders containing their own .git subdirectories (like submodules), `git clean -fdx` will skip them. To force-delete those as well, you must use a double force flag:
 >
 > ---
-
-
+>
+> **git reset / git reset --hard**
+>
+> `git reset` **moves your current branch pointer (HEAD) to a specified commit** to undo commits, unstage files, or discard local changes
+>
+> The behavior of the command depends on which of the three primary modes you use:
+>
+>| **Mode** | **CMD example** | **Commit History (HEAD)** |**Staging Area (Index)**|**Working Directory (Your files)**|**Best Use Case**|
+>| :--- | :--- | :--- |:--- |:--- |:--- |
+>|`--soft`|`git reset --soft HEAD~1`|Moves back|Kept (Staged)|Kept|Redoing or combining recent commit messages.|
+>|`--mixed (default)`|`git reset HEAD~1`|Moves back|**Reset** (Unstaged)|**Kept**|Unstaging files or editing code before recommitting.|
+>|`--hard`|`git reset --hard HEAD~1`|Moves back|**Reset** (Deleted)|**Reset** (Deleted)|Completely wiping out local commits and uncommitted edits.|
 
 
 
