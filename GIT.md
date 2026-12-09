@@ -151,7 +151,9 @@
 > - **Save work temporarily**. If you might need your current edits later, run `git stash -u` instead to safely shelve both tracked changes and untracked files.
 > 
 > ---
->Git Config
+>
+
+Git Config
 - git config list --local
 ```
 core.repositoryformatversion=0
