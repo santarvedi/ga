@@ -29,11 +29,12 @@
 >
 >| **Mode** | **CMD example** | **Commit History (HEAD)** |**Staging Area (Index)**|**Working Directory (Your files)**|**Best Use Case**|
 >| :--- | :--- | :--- |:--- |:--- |:--- |
->|`--soft`|`git reset --soft HEAD~1`|Moves back|Kept (Staged)|Kept|Redoing or combining recent commit messages.|
->|`--mixed (default)`|`git reset HEAD~1`|Moves back|**Reset** (Unstaged)|**Kept**|Unstaging files or editing code before recommitting.|
->|`--hard`|`git reset --hard HEAD~1`|Moves back|**Reset** (Deleted)|**Reset** (Deleted)|Completely wiping out local commits and uncommitted edits.|
+>|`--soft`|`git reset --soft HEAD~1`|Moves back|**Kept** (**Staged**)|**Kept**|Redoing or combining recent commit messages.|
+>|`--mixed (default)`|`git reset HEAD~1`|Moves back|**Reset** (**Unstaged**)|**Kept**|Unstaging files or editing code before recommitting.|
+>|`--hard`|`git reset --hard HEAD~1`|Moves back|**Reset** (**Deleted**)|**Reset** (Deleted)|Completely wiping out local commits and uncommitted edits.|
 >
-> `git reset `
+> 
+> `1. git reset `
 >
 >
 > ```bash
@@ -48,7 +49,8 @@
 > nothing added to commit but untracked files present (use "git add" to track)
 > 
 > PS C:\santarvedi\ga> git add .                       **ADD**
-> warning: in the working copy of '.github/workflows/checkout.yaml', LF will be replaced by CRLF the next time Git touches it
+> warning: in the working copy of '.github/workflows/checkout.yaml', LF will be replaced by CRLF the next time Git touches 
+> it
 > PS C:\santarvedi\ga> git status
 > On branch main
 > Your branch is up to date with 'origin/main'.
