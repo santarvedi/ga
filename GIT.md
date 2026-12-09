@@ -49,8 +49,7 @@
 > nothing added to commit but untracked files present (use "git add" to track)
 > 
 > PS C:\santarvedi\ga> git add .                       **ADD**
-> warning: in the working copy of '.github/workflows/checkout.yaml', LF will be replaced by CRLF the next time Git touches 
-> it
+> warning: in the working copy of '.github/workflows/checkout.yaml', LF will be replaced by CRLF the next time Git touches it
 > PS C:\santarvedi\ga> git status
 > On branch main
 > Your branch is up to date with 'origin/main'.
