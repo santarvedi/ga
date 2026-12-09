@@ -84,32 +84,32 @@
 >
 >Untracked files:
 >  (use "git add <file>..." to include in what will be committed)
->        .github/workflows/checkout.yaml
+>        .github/workflows/checkout.yaml                             **UN-TRACKED**
 >
 >nothing added to commit but untracked files present (use "git add" to track)
 >
 >
->PS C:\santarvedi\ga> git add .
+>PS C:\santarvedi\ga> git add .                                      **ADD**
 >warning: in the working copy of '.github/workflows/checkout.yaml', LF will be replaced by CRLF the next time Git touches it
 >PS C:\santarvedi\ga> git status
 >On branch main
 >Your branch is up to date with 'origin/main'.
 >
->Changes to be committed:
+>Changes to be committed:                                            **STAGED**
 >  (use "git restore --staged <file>..." to unstage)
 >        new file:   .github/workflows/checkout.yaml
 >
 >
 >
->PS C:\santarvedi\ga> git reset --hard
+>PS C:\santarvedi\ga> git reset --hard                               **RESET-HARD**
 >HEAD is now at 3043fba workflow-run
 >
 >
 >PS C:\santarvedi\ga> git status
 >On branch main
->Your branch is up to date with 'origin/main'.
+>Your branch is up to date with 'origin/main'. 
 >
->nothing to commit, working tree clean
+>nothing to commit, working tree clean                              **UN-STAGED, DELETED**
 >PS C:\santarvedi\ga> git status
 >On branch main
 >Your branch is up to date with 'origin/main'.
