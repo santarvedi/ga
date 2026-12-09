@@ -141,8 +141,14 @@
 >     - `-d` **(directories)**. Deletes untracked folders in addition to standalone files.
 >     - `-x` **(ignored files)**. Deletes files listed in `.gitignore` as well—such as `.env` files, build outputs (`dist/`, `build/`), and dependency folders (`node_modules/`).
 > 
+> 
+> #### Safety checks before running ####
+> 
+> Because **uncommitted changes and cleaned files cannot be recovered** via Git once deleted, take these precautions first:
 >
->
+> - **Run a dry run first**. Use `git clean -fdxn` (adding `-n`) to preview the exact list of untracked and ignored files that will be deleted before executing it
+> - **Protect local secrets and dependencies**. If you only want to delete new untracked files without wiping `.env` configs or `node_modules/`, drop the `-x` flag and run `git clean -fd` instead.
+> - **Save work temporarily**. If you might need your current edits later, run `git stash -u` instead to safely shelve both tracked changes and untracked files.
 > 
 > ---
 >Git Config
