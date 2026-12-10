@@ -397,6 +397,8 @@ $ git reset    <commit>       Yes        No                   Moves the current 
                                                               effectively erasing or restaging subsequent commits.
 ```
 
+---
+
 ##### Stashing
 ```
 git stash is a Git command that temporarily saves your uncommitted changes
