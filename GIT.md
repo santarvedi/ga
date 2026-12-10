@@ -152,14 +152,14 @@
 > 
 > ---
 >
-> ### git rebase
+> ### `git rebase`
 > 
 > 
 > `git rebase` **is a command that integrates changes from one branch into another by moving—or "replaying"—your branch's commits onto the tip of a target branch**
 > 
 > Instead of tying two branches together with an extra merge commit, rebasing rewrites project history to create a clean, straight line of commits
 > 
-> #### How It Works
+> #### `How It Works`
 >
 > Imagine you create a `feature` branch off `main`. While you work, a teammate adds new commits to `main`. When you run `git rebase main` from your feature branch
 >
@@ -169,7 +169,7 @@
 >
 > ---
 >
-> ### Rebase vs. Merge
+> ### `Rebase` vs. `Merge`
 >
 > Both commands combine work from different branches, but they handle history differently:
 > 
