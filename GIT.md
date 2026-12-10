@@ -209,7 +209,7 @@
 > - Use `git pull --rebase origin main` if you want the best of both worlds on a personal feature branch: it fetches the latest remote changes and keeps your commit history clean and linear. (Note: If you have already pushed your feature branch, you will need `git push --force-with-lease` afterward)
 >
 >
-> ###  git rebase main works only on local copies of both main and feature branches?
+> ###  `git rebase main` works only on `local` copies of both `main` and `feature` branches?
 >
 > Yes, `git rebase main` works strictly on the local copies of both branches. Git never talks to your remote server (like GitHub or GitLab) during a rebase; it only uses data already stored on your computer.
 > 
@@ -220,7 +220,7 @@
 > - **The `feature` branch**. Git moves your **local** feature commits onto the tip of `main`. If you have already pushed this feature branch to the remote server earlier, the remote copy will not update automatically—you will need to force-push (`git push --force-with-lease`) afterward.
 >
 >
-> ### How to rebase against the latest remote main
+> #### How to rebase against the latest remote main
 > 
 > You don't actually have to switch to `main` and pull it first. You can update your remote-tracking branch and rebase directly onto that: 
 >
