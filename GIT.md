@@ -181,7 +181,59 @@
 >|**Best Use Case**|Updating a local feature branch with the latest `main` changes before opening a Pull Request.|Combining completed feature branches into shared branches like `main`|
 >
 > 
+> ---
+>
+> ### `git pull origin main` vs `git rebase main`
+>
+> The core difference is **how they integrate changes and where those changes come from**: `git pull` downloads remote updates and merges them, while `git rebase` moves your local commits onto another branch locally without talking to the remote server.
+>
+> #### Side-by-side comparison
+>
+>| **Feature** | `git pull origin main` | `git rebase main` |
+>| :--- | :--- | :--- |
+> |**Network access**|**Yes**. Fetches new commits from the remote server (`origin`) first|**No**. Works strictly with the local `main` branch already on your machine|
+> |**Under the hood**|Runs `git fetch` + `git merge`.|Replays your current branch's commits on top of your local `main`.|
+> |**Commit history**|Preserves true chronological history and creates a **merge commit** when branches diverge.|Rewrites commit hashes to create a **straight, linear history** with no merge commits.|
+> |**Safety on shared branches**|**Safe**. Does not alter existing commit IDs|**Risky**. Rewriting history breaks things if others are working on the same branch.|
+>
+>
+> #### What happens step by step
 > 
+> - `git pull origin main` **updates and merges**. Git connects to your remote repository (`origin`), downloads the latest commits from `main`, and merges them into whatever branch you are currently on. If both branches have new work, Git ties them together with an extra "merge commit"
+> - `git rebase main` **replays your work locally**. Git looks only at your local `main` branch (if you haven't fetched recently, it won't know about new commits on GitHub/GitLab). It temporarily lifts your current branch's commits, fast-forwards your branch to match local `main`, and puts your commits back on top one by one.
+> 
+>
+> #### Which one should you use?
+>
+> - Use `git pull origin main` when you want to quickly grab the latest remote updates from `main` into a shared branch without rewriting history
+> - Use `git pull --rebase origin main` if you want the best of both worlds on a personal feature branch: it fetches the latest remote changes and keeps your commit history clean and linear. (Note: If you have already pushed your feature branch, you will need `git push --force-with-lease` afterward)
+>
+>
+> ###  git rebase main works only on local copies of both main and feature branches?
+>
+> Yes, `git rebase main` works strictly on the local copies of both branches. Git never talks to your remote server (like GitHub or GitLab) during a rebase; it only uses data already stored on your computer.
+> 
+>
+> #### How it affects each branch
+>
+> - **The `main` branch**. When you run `git rebase main`, Git looks at your local `main` branch. If someone pushed new code to the remote `main` branch and you haven't pulled or fetched it yet, your rebase will use your outdated local version
+> - **The `feature` branch**. Git moves your **local** feature commits onto the tip of `main`. If you have already pushed this feature branch to the remote server earlier, the remote copy will not update automatically—you will need to force-push (`git push --force-with-lease`) afterward.
+>
+>
+> ### How to rebase against the latest remote main
+> 
+> You don't actually have to switch to `main` and pull it first. You can update your remote-tracking branch and rebase directly onto that: 
+>
+> 1. **Fetch the latest remote changes**. Run `git fetch origin` to update your computer's read-only snapshot of the remote server (`origin/main`).
+> 2. **Rebase onto the remote-tracking branch**. While on your feature branch, run `git rebase origin/main`
+>
+> (Note: Even `origin/main` is still a local snapshot stored on your hard drive, which is why `git fetch` is required to keep it current.)
+>
+> 
+> ---
+>
+>
+
 Git Config
 - git config list --local
 ```
