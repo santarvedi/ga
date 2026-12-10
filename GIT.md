@@ -163,9 +163,9 @@
 >
 > Imagine you create a `feature` branch off `main`. While you work, a teammate adds new commits to `main`. When you run `git rebase main` from your feature branch
 >
-> - 1. **Unplugs your work**. Git temporarily sets aside the commits you made on `feature`
-> - 2. **Updates the base**. Git fast-forwards your `feature` branch to match the latest commit on `main`
-> - 3. **Replays your commits**. Git applies your saved commits one by one on top of the updated `main` branch. Because they are applied to a new starting point, Git generates brand-new commit IDs (hashes) for each one
+> - **Unplugs your work**. Git temporarily sets aside the commits you made on `feature`
+> - **Updates the base**. Git fast-forwards your `feature` branch to match the latest commit on `main`
+> - **Replays your commits**. Git applies your saved commits one by one on top of the updated `main` branch. Because they are applied to a new starting point, Git generates brand-new commit IDs (hashes) for each one
 >
 > ---
 >
