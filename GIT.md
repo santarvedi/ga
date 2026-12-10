@@ -152,7 +152,36 @@
 > 
 > ---
 >
-
+> ### git rebase
+> 
+> 
+> `git rebase` **is a command that integrates changes from one branch into another by moving—or "replaying"—your branch's commits onto the tip of a target branch**
+> 
+> Instead of tying two branches together with an extra merge commit, rebasing rewrites project history to create a clean, straight line of commits
+> 
+> #### How It Works
+>
+> Imagine you create a `feature` branch off `main`. While you work, a teammate adds new commits to `main`. When you run `git rebase main` from your feature branch
+>
+> - 1. **Unplugs your work**. Git temporarily sets aside the commits you made on `feature`
+> - 2. **Updates the base**. Git fast-forwards your `feature` branch to match the latest commit on `main`
+> - 3. **Replays your commits**. Git applies your saved commits one by one on top of the updated `main` branch. Because they are applied to a new starting point, Git generates brand-new commit IDs (hashes) for each one
+>
+> ---
+>
+> ### Rebase vs. Merge
+>
+> Both commands combine work from different branches, but they handle history differently:
+> 
+> 
+>| **Feature** | `git rebase` | `git merge` |
+>| :--- | :--- | :--- |
+>|**Commit History**|**Linear**. Looks like all work happened sequentially in one straight line.|**Branched**. Shows exact fork and join points with a dedicated merge commit.|
+>|**History Modification**|**Rewrites history** by creating new commit hashes.|**Preserves history** exactly as it happened without altering existing commits.|
+>|**Best Use Case**|Updating a local feature branch with the latest `main` changes before opening a Pull Request.|Combining completed feature branches into shared branches like `main`|
+>
+> 
+> 
 Git Config
 - git config list --local
 ```
